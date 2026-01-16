@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Separation Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #87ceeb 0%, #b0e0e6 100%);
+            padding: 20px;
+            font-size: 12px;
+        }
+
+        .container-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #999;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            background: #4a9fd8;
+            color: white;
+            padding: 8px 15px;
+            font-weight: bold;
+            font-size: 13px;
+            border-bottom: 1px solid #666;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #4a9fd8;
+            color: white;
+            padding: 8px;
+            border: 1px solid #666;
+        }
+
+        td {
+            padding: 8px;
+            border: 1px solid #999;
+            background: #e8f4f8;
+            text-align: center;
+        }
+
+        .info-row {
+            background: #d4e89e !important;
+            font-weight: bold;
+        }
+
+        .dashboard-title {
+            color: #4a9fd8;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            background: #e8f4f8;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #d8e8f0;
+            border-right: 1px solid #999;
+        }
+
+        .sidebar-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #b0c4d0;
+            background: #c8dce8;
+            color: #2c5f7f;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .benefit-section {
+            background: #d4e89e;
+            padding: 10px 15px;
+            border-bottom: 1px solid #999;
+            font-weight: bold;
+        }
+
+        .benefit-table th {
+            background: #b8d0e0;
+            color: #000;
+        }
+
+        .benefit-table td {
+            background: white;
+        }
+
+        .link-text {
+            color: #2c5f7f;
+            text-decoration: underline;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        .footer-links {
+            padding: 15px;
+            background: #e8f4f8;
+            border-top: 1px solid #999;
+            font-style: italic;
+            color: #2c5f7f;
+        }
+
+        .footer-note {
+            padding: 10px 15px;
+            background: #fff8dc;
+            border-top: 1px solid #999;
+            font-size: 11px;
+            color: #666;
+        }
+
+        #dashboard {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= INPUT FORM ================= -->
+    <div class="container mb-4" id="inputForm">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                Separation Details Form
+            </div>
+            <div class="card-body">
+                <form onsubmit="showDashboard(); return false;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Employee Name</label>
+                            <input class="form-control" id="empName" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Employee ID</label>
+                            <input class="form-control" id="empId" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Separation Initiated Date</label>
+                            <input type="date" class="form-control" id="initDate" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Relieving Date</label>
+                            <input type="date" class="form-control" id="relieveDate" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Provident Fund Amount</label>
+                            <input class="form-control" id="pfAmount" placeholder="" required>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <button class="btn btn-success px-5">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div class="container-box" id="dashboard">
+
+        <div class="header">
+            Separation History | <a href="#">View Separation Request</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Action</th>
+                <th>Action By</th>
+                <th>Action Date</th>
+            </tr>
+            <tr>
+                <td>Separation Initiated By <span id="dEmpId"></span> (<span id="dEmpName"></span>)</td>
+                <td id="dEmpName2"></td>
+                <td id="dInitDate"></td>
+            </tr>
+            <tr class="info-row">
+                <td>Separation Initiated: <span id="dInitDate2"></span></td>
+                <td colspan="2">Current Relieving Date : <span id="dRelieveDate"></span></td>
+            </tr>
+        </table>
+
+        <div class="dashboard-title">Your Separation Dashboard</div>
+
+        <div class="content-wrapper">
+            <div class="sidebar">
+                <div class="sidebar-item">Retirement Benefits</div>
+                <div class="sidebar-item">Financial Liabilities</div>
+                <div class="sidebar-item">CCD/TLG Clearance Items</div>
+                <div class="sidebar-item">Facilities Clearance Items</div>
+                <div class="sidebar-item">Finance Clearance Items</div>
+                <div class="sidebar-item">Other Clearance Items</div>
+            </div>
+
+            <div class="main-content">
+                <div class="benefit-section">ℹ️ Applicable for India employees.</div>
+
+                <table class="benefit-table">
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Amount</th>
+                        <th>Currency</th>
+                    </tr>
+                    <tr>
+                        <td>Provident Fund</td>
+                        <td id="dPfAmount"></td>
+                        <td>INR</td>
+                    </tr>
+                    <tr>
+                        <td>Superannuation</td>
+                        <td>NA</td>
+                        <td>NA</td>
+                    </tr>
+                    <tr>
+                        <td>Gratuity</td>
+                        <td>NA</td>
+                        <td>NA</td>
+                    </tr>
+                </table>
+
+                <a href="#" class="link-text">Click here to understand your retiral benefits at a glance</a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <strong>Kindly go through the final settlement FAQ link :</strong>
+            <a href="#">https://infosysextranet.blogspot.com/...</a>
+            &nbsp; FINAL SETTLEMENT - FAQ.aspx
+            <br><br>
+            <strong>Kindly go through the CCD Assets Return Policy document link:</strong>
+            <a href="#">CCD Assets Return Procedure</a>
+        </div>
+
+        <div class="footer-note">
+            will be auto signed-off on your last working day of employment with company between 3.00 PM to 4.00
+        </div>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        function showDashboard() {
+            dEmpName.innerText = empName.value;
+            dEmpName2.innerText = empName.value;
+            dEmpId.innerText = empId.value;
+            dInitDate.innerText = initDate.value;
+            dInitDate2.innerText = initDate.value;
+            dRelieveDate.innerText = relieveDate.value;
+            dPfAmount.innerText = "₹ " + pfAmount.value;
+
+            inputForm.style.display = "none";
+            dashboard.style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
